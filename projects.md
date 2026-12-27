@@ -8,8 +8,102 @@
 
 ## Football Data Analysis
 
+
 Here is my PL result frequency by goals analysis:
 
+### Crosstabs 1 & 2:
+### Probability a home team and an away team win based on the size of their lead
+#### Home
+|   home_lead |      Draw |      Loss |        Win |
+|------------:|----------:|----------:|-----------:|
+|          -9 |  0        | 100       |   0        |
+|          -8 |  0        | 100       |   0        |
+|          -7 |  0        | 100       |   0        |
+|          -6 |  0        | 100       |   0        |
+|          -5 |  0        | 100       |   0        |
+|          -4 |  0        | 100       |   0        |
+|          -3 |  0.630252 |  99.1597  |   0.210084 |
+|          -2 |  5.42453  |  91.7453  |   2.83019  |
+|          -1 | 19.5196   |  66.92    |  13.5604   |
+|           0 | 53.2069   |  20       |  26.7931   |
+|           1 | 16.5241   |   8.55537 |  74.9206   |
+|           2 |  3.76547  |   1.23722 |  94.9973   |
+|           3 |  0.655308 |   0       |  99.3447   |
+|           4 |  0        |   0       | 100        |
+|           5 |  0        |   0       | 100        |
+|           6 |  0        |   0       | 100        |
+|           7 |  0        |   0       | 100        |
+|           8 |  0        |   0       | 100        |
+|           9 |  0        |   0       | 100        |
+
+#### Away
+|   away_lead |      Draw |       Loss |       Win |
+|------------:|----------:|-----------:|----------:|
+|          -9 |  0        | 100        |   0       |
+|          -8 |  0        | 100        |   0       |
+|          -7 |  0        | 100        |   0       |
+|          -6 |  0        | 100        |   0       |
+|          -5 |  0        | 100        |   0       |
+|          -4 |  0        | 100        |   0       |
+|          -3 |  0.655308 |  99.3447   |   0       |
+|          -2 |  3.76547  |  94.9973   |   1.23722 |
+|          -1 | 16.5241   |  74.9206   |   8.55537 |
+|           0 | 53.2069   |  26.7931   |  20       |
+|           1 | 19.5196   |  13.5604   |  66.92    |
+|           2 |  5.42453  |   2.83019  |  91.7453  |
+|           3 |  0.630252 |   0.210084 |  99.1597  |
+|           4 |  0        |   0        | 100       |
+|           5 |  0        |   0        | 100       |
+|           6 |  0        |   0        | 100       |
+|           7 |  0        |   0        | 100       |
+|           8 |  0        |   0        | 100       |
+|           9 |  0        |   0        | 100       |
+
+#### Analysis:
+For both home and away, a team that had a 2 goal lead won 90% or more of the time. Home teams with a one goal lead won 75% of the time where as away teams with a one goal lead won only 67% of the time. Furthermore, away teams, in this scenario, lost 14% of the time compared to home teams who only lost 9% of the time. This indicates that a 1 goal lead for an away team is less of a secure lead than for a home team.
+
+### Crosstabs 3 & 4
+### Probability a home team and an away team win based on the total goals scored
+
+#### Home
+|   home_club_goals |     Draw |      Loss |      Win |
+|------------------:|---------:|----------:|---------:|
+|                 0 | 28.7328  | 71.2672   |   0      |
+|                 1 | 33.4726  | 37.1122   |  29.4153 |
+|                 2 | 22.9167  | 11.9599   |  65.1235 |
+|                 3 |  7.34214 |  2.79001  |  89.8678 |
+|                 4 |  1.3986  |  0.699301 |  97.9021 |
+|                 5 |  1       |  0        |  99      |
+|                 6 |  0       |  0        | 100      |
+|                 7 |  0       |  0        | 100      |
+|                 8 |  0       |  0        | 100      |
+|                 9 |  0       |  0        | 100      | 
+
+#### Away
+|   away_club_goals |     Draw |     Loss |      Win |
+|------------------:|---------:|---------:|---------:|
+|                 0 | 21.4717  | 78.5283  |   0      |
+|                 1 | 31.5169  | 47.0225  |  21.4607 |
+|                 2 | 26.6129  | 17.1147  |  56.2724 |
+|                 3 |  9.68992 |  7.36434 |  82.9457 |
+|                 4 |  2.28571 |  1.14286 |  96.5714 |
+|                 5 |  1.81818 |  0       |  98.1818 |
+|                 6 |  0       |  0       | 100      |
+|                 7 |  0       |  0       | 100      |
+|                 8 |  0       |  0       | 100      |
+|                 9 |  0       |  0       | 100      |
+
+#### Analysis:
+For both home and away, a team scoring 2 goals or more was more likely than not to win. The frequency of teams winning increases significantly with each goal scored until 6 goals (where 100% of teams scoring 6 goals or more won). For 1 to 3 goals scored, away teams won 8% less often than home teams.
+
+### Conlcusions
+The data shows that:
+1. A PL team with a 2 goal lead is very likely to win (>90%)
+2. Facing the same scenario, a team playing at home is more likely to win than one playing away
+3. Teams that score 2+ goals win more often than not, with each additional goal past 2 significantly increasing the likelihood until 6 goals.
+
+
+## Full Code
 ```python
 # This is a sample Python script.
 import os
