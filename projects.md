@@ -1,3 +1,8 @@
+---
+layout: default
+title: Projects
+---
+
 # Projects
 
 [Home](./) | [About Me](about) | [Contact](contact)
